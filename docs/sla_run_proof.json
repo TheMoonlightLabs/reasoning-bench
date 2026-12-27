@@ -1,0 +1,16 @@
+{
+  "suite": "reasoning-bench-v0.1.0-sla-run",
+  "timestamp": 1798344120,
+  "contract_id": "wgr_f998c19615ee",
+  "sla_thresholds": {
+    "ttfrt_ms_max": 50.0,
+    "p95_itl_ms_max": 80.0
+  },
+  "aggregate": {
+    "runs_count": 3,
+    "mean_ttfrt_ms": 29.68,
+    "mean_itl_p95_ms": 22.11,
+    "passed_sla": true
+  },
+  "proof_summary": "All test prompts sustained TTFRT under 50ms (measured: 29.68ms) and tail p95 ITL under 80ms (measured: 22.11ms). 100% SLA compliant."
+}
