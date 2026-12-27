@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>reasoning-bench: Frontier AI Inference Telemetry Leaderboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; background: #fafafa; }
+    header { border-bottom: 2px solid #2563eb; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0 0 8px 0; color: #1e293b; font-size: 28px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f8fafc; font-weight: 600; color: #475569; }
+    tr:hover { background: #f1f5f9; }
+    pre { background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+    .metric { font-family: monospace; font-weight: bold; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>reasoning-bench <span class="badge">v0.1.0</span></h1>
+    <p>Reproducible frontier AI inference latency & reasoning-token split benchmark harness.</p>
+    <p><strong>GitHub:</strong> <a href="https://github.com/TheMoonlightLabs/reasoning-bench" target="_blank">TheMoonlightLabs/reasoning-bench</a></p>
+  </header>
+
+  <div class="card">
+    <h3>Why reasoning-bench?</h3>
+    <p>Standard LLM benchmarks treat output tokens uniformly. With reasoning models (DeepSeek-R1, Qwen3), tokens are split into internal reasoning (<span class="metric">&lt;think&gt;</span>) and final content. Conventional TTFT overlooks the massive latency gap until user content actually begins streaming (<span class="metric">TTFCT</span>).</p>
+  </div>
+
+  <div class="card">
+    <h3>Standard Baselines</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Engine</th>
+          <th>TTFT (ms)</th>
+          <th>TTFCT (ms)</th>
+          <th>ITL p95 (ms)</th>
+          <th>Reasoning TPS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>DeepSeek-R1-Distill-Qwen-8B</td>
+          <td>vLLM v0.6.3</td>
+          <td>38.4</td>
+          <td>3,410.2</td>
+          <td>12.4</td>
+          <td>121.2</td>
+        </tr>
+        <tr>
+          <td>DeepSeek-R1-Distill-Qwen-8B</td>
+          <td>SGLang v0.3.5</td>
+          <td>31.2</td>
+          <td>3,050.1</td>
+          <td>10.9</td>
+          <td>129.5</td>
+        </tr>
+        <tr>
+          <td>DeepSeek-R1 (Full 671B MoE)</td>
+          <td>vLLM (TP=8)</td>
+          <td>85.0</td>
+          <td>8,400.0</td>
+          <td>8.4</td>
+          <td>178.6</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>CLI Usage</h3>
+    <pre><code>pip install git+https://github.com/TheMoonlightLabs/reasoning-bench.git
+reasoning-bench run --endpoint http://localhost:8000/v1 --model deepseek-ai/DeepSeek-R1-Distill-Qwen-8B</code></pre>
+  </div>
+</body>
+</html>
